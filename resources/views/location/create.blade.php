@@ -1,67 +1,3 @@
-{{-- <!DOCTYPE html>
-<html>
-<head>
-    <title>Location Form</title>
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-</head>
-<body>
-
-<select id="province">
-    <option value="">Select Province</option>
-    @foreach($provinces as $province)
-        <option value="{{ $province->id }}">{{ $province->name }}</option>
-    @endforeach
-</select>
-
-<br><br>
-
-<select id="district" disabled>
-    <option value="">Select District</option>
-</select>
-
-<br><br>
-
-<select id="municipality" disabled>
-    <option value="">Select Municipality</option>
-</select>
-
-<script>
-$('#province').change(function () {
-    let provinceId = $(this).val();
-
-    $('#district').prop('disabled', true).html('<option>Loading...</option>');
-    $('#municipality').prop('disabled', true).html('<option>Select Municipality</option>');
-
-    if (provinceId) {
-        $.get('/get-districts/' + provinceId, function (data) {
-            let options = '<option value="">Select District</option>';
-            data.forEach(d => {
-                options += `<option value="${d.id}">${d.name}</option>`;
-            });
-            $('#district').html(options).prop('disabled', false);
-        });
-    }
-});
-
-$('#district').change(function () {
-    let districtId = $(this).val();
-
-    $('#municipality').prop('disabled', true).html('<option>Loading...</option>');
-
-    if (districtId) {
-        $.get('/get-municipalities/' + districtId, function (data) {
-            let options = '<option value="">Select Municipality</option>';
-            data.forEach(m => {
-                options += `<option value="${m.id}">${m.name}</option>`;
-            });
-            $('#municipality').html(options).prop('disabled', false);
-        });
-    }
-});
-</script>
-
-</body>
-</html> --}}
 <!DOCTYPE html>
 <html>
 <head>
@@ -136,23 +72,25 @@ $('#district').change(function () {
 
 <div class="form-container">
     <h2>Location Form</h2>
-
-    <select id="province">
-        <option value="">Select Province</option>
+<form action="{{route('location.store')}}" method="POST" >
+@csrf
+    <select name="province_id" id="province">
+        <option  value="">Select Province</option>
         @foreach($provinces as $province)
-            <option value="{{ $province->id }}">{{ $province->name }}</option>
+        <option value="{{ $province->id }}">{{ $province->name }}</option>
         @endforeach
     </select>
 
-    <select id="district" disabled>
+    <select name="district_id" id="district" disabled>
         <option value="">Select District</option>
     </select>
 
-    <select id="municipality" disabled>
+    <select name="municipality_id" id="municipality" disabled>
         <option value="">Select Municipality</option>
     </select>
 
-    <button type="button">Submit</button>
+    <button type="submit">Submit</button>
+</form>
 </div>
 
 <script>
@@ -188,6 +126,11 @@ $('#district').change(function () {
         });
     }
 });
+$('form').on('submit', function () {
+    $('#district').prop('disabled', false);
+    $('#municipality').prop('disabled', false);
+});
+
 </script>
 
 </body>
